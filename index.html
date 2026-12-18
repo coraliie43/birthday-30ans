@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get in loser, we're celebrating! 💖</title>
+<meta name="description" content="On Wednesdays we wear pink, but on February 20th, we celebrate 30 years and 2 months of pure fabulousness.">
+<meta property="og:title" content="Get in loser, we're celebrating! 💖">
+<meta property="og:description" content="20 février · Paris · 30 ans et 2 mois de pure fabulousness 💋">
+<meta property="og:image" content="img/burnbook.jpg">
+<meta name="theme-color" content="#f4a6c8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Permanent+Marker&family=Abril+Fatface&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ✏️  Tout ce qui est à personnaliser est dans CONFIG (en bas, dans <script>)
+   ============================================================ */
+:root{
+  --pink:#f4a6c8; --hot:#e0337e; --deep:#b3125e; --ink:#1d1a1c;
+  --paper:#fffafc; --grid:#f6cfe0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Special Elite",monospace; color:var(--ink);
+  background:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  overflow-x:hidden; -webkit-tap-highlight-color:transparent;
+}
+body.locked{overflow:hidden}
+button,input{font:inherit;color:inherit}
+
+/* ---------- COUVERTURE (Burn Book) ---------- */
+#cover{
+  position:fixed; inset:0; z-index:50;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
+  background:radial-gradient(circle at 50% 40%,#ffd3e6 0,#f4a6c8 55%,#e77aa9 100%);
+  perspective:1600px; padding:24px;
+  transition:opacity .7s ease .9s, visibility 0s linear 1.6s;
+}
+#cover.open{opacity:0; visibility:hidden; pointer-events:none}
+.book{
+  position:relative; width:min(72vw,340px,calc(62vh * .667)); aspect-ratio:667/1000;
+  cursor:pointer; transform-style:preserve-3d;
+  animation:wiggle 2.6s ease-in-out infinite;
+  border:none; background:none; padding:0;
+}
+.book .pages{
+  position:absolute; inset:2% 0 2% 3%; background:#fff; border-radius:3px 10px 10px 3px;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:12px 12px; box-shadow:4px 6px 0 #fff, 8px 12px 0 #fde, 0 20px 40px rgba(120,0,50,.35);
+}
+.book .front{
+  position:absolute; inset:0; border-radius:4px 12px 12px 4px; overflow:hidden;
+  transform-origin:left center; transition:transform 1.2s cubic-bezier(.6,.05,.3,1);
+  box-shadow:0 18px 40px rgba(120,0,50,.45), inset 6px 0 10px rgba(0,0,0,.18);
+  backface-visibility:hidden;
+}
+.book .front img{width:100%;height:100%;object-fit:cover;display:block}
+#cover.open .book{animation:none}
+#cover.open .front{transform:rotateY(-165deg)}
+@keyframes wiggle{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.03)}}
+.tap{
+  font-family:"Special Elite",monospace; font-size:clamp(18px,5vw,22px); text-transform:uppercase; letter-spacing:.06em; color:#fff;
+  text-shadow:2px 2px 0 var(--deep); text-align:center; line-height:1.15;
+  animation:pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse{50%{transform:scale(1.07)}}
+
+/* ---------- JOURNAL ---------- */
+main{max-width:640px; margin:0 auto; padding:28px 18px 90px; position:relative}
+.ransom{display:flex; flex-wrap:wrap; justify-content:center; gap:6px 12px; margin:6px 0}
+.ransom .w{display:inline-flex;gap:2px;white-space:nowrap}
+.ransom span{display:inline-block; padding:2px 5px; line-height:1; font-size:clamp(24px,7.6vw,50px); box-shadow:1px 2px 0 rgba(0,0,0,.25)}
+.ransom.small span{font-size:clamp(18px,5.6vw,32px); padding:2px 4px}
+.ransom.small{gap:6px 10px}
+.ransom .sp{width:10px;box-shadow:none;padding:0}
+.kicker{text-align:center; font-family:"Special Elite"; letter-spacing:.12em; text-transform:uppercase; font-size:14px; color:var(--deep)}
+
+.cake{font-size:2em; vertical-align:middle; display:inline-block; transform:rotate(8deg); line-height:1}
+.kiss-inline{height:1.5em; vertical-align:middle; margin-left:2px; transform:rotate(-12deg)}
+.bisous{position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden}
+.bisous img{position:absolute; opacity:.85}
+main > *:not(.bisous){position:relative; z-index:1}
+.kiss-st{filter:none}
+.bk{position:absolute; z-index:3; pointer-events:none; width:var(--w,54px); transform:rotate(var(--r,0deg))}
+/* polaroids */
+.collage{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px 10px; margin:26px 0 10px; align-items:start}
+.polaroid{
+  background:#fff; padding:8px 8px 6px; box-shadow:0 8px 20px rgba(120,0,50,.22);
+  position:relative; transform:rotate(var(--r,0deg)); transition:transform .3s;
+  opacity:0; animation:drop .6s cubic-bezier(.3,1.5,.6,1) forwards; animation-delay:var(--d,0s);
+}
+.polaroid:hover{transform:rotate(0) scale(1.04); z-index:5}
+.polaroid img{width:100%; display:block; aspect-ratio:var(--ar,4/5); object-fit:cover; background:#eee}
+.polaroid figcaption{color:var(--ink); font-size:clamp(13px,3.6vw,15px); text-align:center; line-height:1.3; padding:6px 2px 2px}
+.polaroid::before{ /* scotch */
+  content:""; position:absolute; top:-12px; left:50%; width:70px; height:22px; translate:-50% 0;
+  background:rgba(250,225,180,.75); transform:rotate(var(--tr,-4deg)); box-shadow:0 1px 2px rgba(0,0,0,.08);
+}
+.polaroid.star{grid-column:1/-1; width:min(86%,420px); justify-self:center; padding:12px 12px 44px; z-index:2}
+.polaroid.star figcaption{font-size:clamp(15px,4.2vw,18px); color:var(--deep)}
+.polaroid.wide{grid-column:1/-1; width:88%; justify-self:center}
+@keyframes drop{from{opacity:0; transform:translateY(-30px) rotate(calc(var(--r,0deg) * 3)) scale(1.1)} to{opacity:1; transform:rotate(var(--r,0deg))}}
+.sticker{position:absolute; font-size:38px; z-index:6; pointer-events:none; filter:drop-shadow(1px 2px 0 rgba(0,0,0,.15))}
+
+/* message */
+.note{
+  margin:34px 0 8px; padding:22px 20px; background:#fff; position:relative;
+  border:2px dashed var(--hot); border-radius:16px; transform:rotate(-1deg);
+  box-shadow:6px 6px 0 var(--pink);
+}
+.note p{font-size:clamp(16px,4.4vw,19px); line-height:1.6; color:var(--ink)}
+.note p + p{margin-top:12px}
+.note .loser{color:var(--deep); font-size:clamp(17px,4.8vw,21px); line-height:1.25; text-transform:uppercase; letter-spacing:.04em}
+.note .loser u{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px}
+mark{background:none; color:#d12f86}
+
+/* infos */
+.facts{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:26px 0}
+.fact{background:var(--ink); color:#fff; text-align:center; padding:12px 6px; transform:rotate(var(--r,0deg)); box-shadow:3px 3px 0 var(--hot)}
+.fact b{display:block; font-size:clamp(18px,5.4vw,24px); color:var(--pink); line-height:1.1}
+.fact span{font-size:11px; letter-spacing:.06em; text-transform:uppercase}
+.countdown{text-align:center; font-size:15px; line-height:1.5; margin-top:-6px}
+.countdown b{color:var(--hot); font-size:1.25em}
+
+/* sections */
+h2{font-weight:normal; text-transform:uppercase; letter-spacing:.08em; font-size:clamp(22px,6.4vw,28px); color:var(--deep); text-align:center; margin:38px 0 4px; transform:rotate(-1.5deg)}
+.sub{text-align:center; font-size:14px; margin-bottom:14px; opacity:.8}
+.btns{display:grid; gap:10px; margin-top:16px}
+.btn{
+  display:flex; align-items:center; justify-content:center; gap:12px; min-height:56px; padding:10px 18px;
+  font-weight:normal; font-size:17px; text-decoration:none; cursor:pointer;
+  background:#fff8fb; color:#d63a8a; border:2.5px solid #d63a8a; border-radius:22px;
+  transition:transform .12s, background .2s;
+}
+.btn:hover{background:#ffeef6}
+.btn:active{transform:scale(.97)}
+.btn svg{width:28px; height:28px; flex:none}
+.btn.pink{background:#d63a8a; color:#fff}
+
+/* RSVP */
+.rsvp{background:#fff; border:2px solid var(--ink); border-radius:18px; padding:18px 16px 20px; box-shadow:6px 6px 0 var(--hot)}
+.rsvp label{display:block; font-size:16px; margin-bottom:6px}
+.rsvp input{
+  width:100%; font-size:19px; padding:8px 4px; border:none; border-bottom:2px dashed var(--hot);
+  background:transparent; outline:none; margin-bottom:16px;
+}
+.rsvp input::placeholder{color:#c9a3b5}
+.choice{display:grid; gap:10px}
+.choice button{
+  text-align:left; padding:12px 14px; border-radius:14px; border:2px solid var(--ink); background:#fff; cursor:pointer;
+  font-size:16px; line-height:1.3; transition:transform .12s, background .2s;
+}
+.choice button small{display:block; font-size:12px; margin-top:3px; opacity:.7}
+.choice button:active{transform:scale(.97)}
+.choice button.sel{background:var(--pink); box-shadow:3px 3px 0 var(--ink)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#answer{margin-top:20px; text-align:center; font-size:16px; line-height:1.5; min-height:1em}
+#answer .btn{margin-top:10px}
+
+#answer .karen{width:min(80%,300px); margin:30px auto 26px; --r:-3deg; opacity:1; animation:drop .5s cubic-bezier(.3,1.5,.6,1)}
+#answer .karen img{aspect-ratio:auto}
+/* footer */
+.property{position:relative; margin:46px auto 0; width:min(100%,360px)}
+.property svg{width:100%; display:block}
+.property div{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center}
+.property .t{font-size:17px}
+.property .n{font-size:clamp(16px,4.6vw,20px); text-transform:uppercase; letter-spacing:.05em; max-width:62%; line-height:1.15; color:var(--hot); margin-top:4px}
+.quote{text-align:center; font-family:"Special Elite"; font-size:13px; opacity:.6; margin-top:22px}
+
+/* son */
+#sound{
+  position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:40;
+  width:52px; height:52px; border-radius:50%; border:2px solid var(--ink); background:var(--pink);
+  font-size:22px; cursor:pointer; box-shadow:3px 3px 0 var(--ink); display:none;
+}
+#sound.on{display:block}
+.snd{width:56px; height:56px; border-radius:50%; border:2px solid var(--ink); background:#fff; font-size:24px; cursor:pointer; box-shadow:3px 3px 0 var(--ink); transition:transform .12s}
+.snd:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink)}
+.snd.off{background:#eee; opacity:.85}
+
+/* bisous qui volent */
+.kiss{position:fixed; top:-60px; z-index:60; pointer-events:none; animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(var(--rot))}}
+
+@media (min-width:700px){
+  main{padding-top:50px}
+  .collage{grid-template-columns:1fr 1.5fr 1fr; gap:18px}
+  .polaroid.star{grid-column:1/-1}
+  .polaroid.wide{grid-column:1/-1; width:60%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01s !important; animation-iteration-count:1 !important; transition-duration:.01s !important}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- ========== COUVERTURE ========== -->
+<section id="cover" aria-label="Couverture">
+  <button class="book" id="book" aria-label="Ouvrir le Burn Book">
+    <div class="pages"></div>
+    <div class="front"><img src="img/burnbook.jpg" alt="Burn Book"></div>
+  </button>
+  <p class="tap">touche le Burn Book 💅</p>
+  <button id="sound-cover" class="snd" aria-label="Couper ou activer le son" aria-pressed="true">🔊</button>
+</section>
+
+<!-- ========== JOURNAL INTIME ========== -->
+<main id="diary" aria-hidden="true">
+  <div class="ransom" data-ransom="GET IN LOSER"></div>
+  <p class="kicker" style="letter-spacing:.05em; white-space:nowrap; font-size:min(14px,3.3vw)">we're celebrating my birthday <img class="kiss-inline" src="img/bisou.webp" alt=""> <span class="cake">🎂</span></p>
+
+  <div class="collage">
+    <figure class="polaroid star" style="--r:-1.5deg;--d:.35s;--ar:3/4">
+      <img src="img/bougies.jpg" alt="Petite, en train de souffler ses bougies">
+    </figure>
+    <img class="sticker kiss-st" src="img/bisou.webp" alt="" style="top:-18px;left:-6px;width:74px;transform:rotate(-22deg)">
+    <span class="sticker" style="top:42%;right:2%;transform:rotate(14deg)">💖</span>
+  </div>
+
+  <div class="note">
+    <img class="bk" src="img/bisou.webp" alt="" style="top:-22px;right:-8px;--w:58px;--r:18deg">
+    <p>on wednesdays we wear <mark>pink</mark>, but on <mark>february 20th</mark>, we celebrate <mark>30 years and 2 months</mark> of pure fabulousness.</p>
+  </div>
+
+  <div class="facts">
+    <div class="fact" style="--r:-2deg"><b id="f-date">20 fév.</b><span id="f-day">samedi</span></div>
+    <div class="fact" style="--r:1.5deg"><b>30 ans</b><span>& 2 mois</span></div>
+    <div class="fact" style="--r:-1deg"><b id="f-place">Paris</b><span id="f-time">Lieu secret</span></div>
+  </div>
+  <p class="countdown" id="countdown"></p>
+
+  <h2 style="position:relative">Save the date 📅</h2>
+  <div class="btns">
+    <a class="btn" id="cal-google" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="5" fill="#4285F4"/><path d="M4 34h40v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="#34A853"/><path d="M34 4h5a5 5 0 0 1 5 5v25H34z" fill="#FBBC04"/><path d="M34 44V34h10z" fill="#EA4335"/><path d="M4 34h10v10H9a5 5 0 0 1-5-5z" fill="#188038"/><rect x="10" y="10" width="24" height="24" fill="#fff"/><text x="22" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="14" fill="#4285F4">31</text></svg>Google Agenda</a>
+    <a class="btn" id="cal-outlook" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="6" width="26" height="22" rx="2" fill="#1A73C9"/><path d="M18 6h26v6H18z" fill="#28A8EA"/><path d="M26 12h8v8h-8zM36 12h8v8h-8zM26 20h8v8h-8z" fill="#0F5CA8" opacity=".55"/><path d="M18 24l13 9 13-9v16a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2z" fill="#1490DF"/><path d="M18 40l13-9 13 9" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/><rect x="4" y="13" width="22" height="22" rx="3" fill="#0A64B8"/><ellipse cx="15" cy="24" rx="5.5" ry="6.5" fill="none" stroke="#fff" stroke-width="3"/></svg>Outlook</a>
+    <a class="btn" id="cal-ics" download="anniversaire.ics"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M33.6 25.5c0-4.6 3.8-6.8 4-6.9-2.2-3.2-5.6-3.6-6.8-3.7-2.9-.3-5.6 1.7-7.1 1.7s-3.7-1.6-6.1-1.6c-3.1 0-6 1.8-7.6 4.7-3.3 5.7-.8 14 2.3 18.6 1.6 2.3 3.4 4.8 5.8 4.7 2.3-.1 3.2-1.5 6-1.5s3.6 1.5 6.1 1.4c2.5 0 4.1-2.3 5.6-4.6 1.8-2.6 2.5-5.1 2.5-5.3-.1 0-4.7-1.8-4.7-7.5zM29 11.9c1.3-1.6 2.1-3.7 1.9-5.9-1.8.1-4.1 1.2-5.4 2.8-1.2 1.4-2.3 3.6-2 5.7 2.1.2 4.2-1 5.5-2.6z"/></svg>Apple / autre</a>
+  </div>
+
+  <h2>Tu viens ? 💌</h2>
+  <p class="sub">réponds avant que ça finisse dans le Burn Book.</p>
+  <div class="rsvp" style="position:relative">
+    <img class="bk" src="img/bisou.webp" alt="" style="top:-24px;left:-10px;--w:56px;--r:-20deg">
+    <label for="name">ton prénom :</label>
+    <input id="name" autocomplete="given-name" placeholder="ex : Cady Heron" maxlength="40">
+    <div class="choice" role="group" aria-label="Ta réponse">
+      <button data-a="oui">💖 so fetch, je viens !<small>je mets du rose, promis.</small></button>
+      <button data-a="peut-etre">📱 peut-être, let me check my social calendar<small>être aussi populaire, c'est épuisant.</small></button>
+      <button data-a="non">💅 booked, busy &amp; deeply disappointed<small>je pleure dans mon coin, sans maquillage.</small></button>
+    </div>
+    <div id="answer" aria-live="polite"></div>
+  </div>
+
+  <div class="ransom small" data-ransom="PROPERTY OF GLEN COCO" style="margin-top:48px" aria-label="property of Glen Coco"></div>
+  <p style="text-align:center;margin-top:6px"><img class="kiss-inline" src="img/bisou.webp" alt="" style="height:44px"></p>
+</main>
+
+<button id="sound" aria-label="Couper ou remettre la musique">🔊</button>
+<audio id="music" loop preload="auto"></audio>
+<script src="config.js"></script>
+
+<script>
+/* ===================== ✏️ CONFIG ===================== */
+const CONFIG = {
+  titre:   "Anniversaire de Coco 30 ans & 2 mois 💅",
+  date:    "2027-02-20",   // AAAA-MM-JJ
+  debut:   "20:00",             // ex "20:00" (vide = journée entière)
+  fin:     "",             // ex "02:00" (le lendemain si plus tôt que le début)
+  lieu:    "Paris",        // ex "Le Bar Rose, 12 rue X, 75011 Paris"
+};
+/* ===================================================== */
+
+const $ = s => document.querySelector(s);
+
+/* Lettres découpées façon Burn Book */
+const fonts = ['"Abril Fatface"','"Special Elite"','"Permanent Marker"','Georgia,serif','Impact,sans-serif','"Courier New",monospace'];
+document.querySelectorAll('[data-ransom]').forEach(el=>{
+  let w=document.createElement('span'); w.className='w'; el.appendChild(w);
+  [...el.dataset.ransom].forEach((c,i)=>{
+    const s=document.createElement('span');
+    if(c===' '){w=document.createElement('span'); w.className='w'; el.appendChild(w); return;}
+    s.textContent=c;
+    const dark=i%2===0;
+    s.style.cssText=`font-family:${fonts[i%fonts.length]};background:${dark?'#1d1a1c':(i%3? '#fff':'#f4a6c8')};color:${dark?'#fff':'#1d1a1c'};transform:rotate(${(Math.random()*16-8).toFixed(1)}deg)`;
+    w.appendChild(s);
+  });
+});
+
+/* Infos + compte à rebours */
+const [Y,M,D] = CONFIG.date.split('-').map(Number);
+const jours=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const mois=['janv.','fév.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+$('#f-date').textContent=D+' '+mois[M-1];
+$('#f-day').textContent=jours[new Date(Y,M-1,D).getDay()]+(CONFIG.debut?' · '+CONFIG.debut.replace(':00','h').replace(':','h'):'');
+$('#f-time').textContent=CONFIG.lieu==='Paris'?'adresse bientôt':'détails ↓';
+function tick(){
+  const start=new Date(Y,M-1,D,...(CONFIG.debut||'00:00').split(':').map(Number));
+  const ms=start-new Date();
+  if(ms<=0){$('#countdown').innerHTML='<b>c\'est aujourd\'hui !!!</b> 🎉';return;}
+  const d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60;
+  $('#countdown').innerHTML=`plus que <b>${d}</b> jours, <b>${h}</b> h et <b>${m}</b> min pour choisir ta tenue rose.`;
+}
+tick(); setInterval(tick,30000);
+
+/* Liens calendrier */
+(function(){
+  const p=n=>String(n).padStart(2,'0');
+  const details="On Wednesdays we wear pink, but on February 20th, we celebrate 30 years and 2 months of pure fabulousness. 💋💅🏼 Get in loser! Dress code : du rose 💖 "+location.href.split('#')[0];
+  let gStart,gEnd,oStart,oEnd,icsStart,icsEnd,allDay=!CONFIG.debut;
+  if(allDay){
+    const n=new Date(Y,M-1,D+1);
+    gStart=`${Y}${p(M)}${p(D)}`; gEnd=`${n.getFullYear()}${p(n.getMonth()+1)}${p(n.getDate())}`;
+    oStart=`${Y}-${p(M)}-${p(D)}`; oEnd=`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}`;
+    icsStart=`;VALUE=DATE:${gStart}`; icsEnd=`;VALUE=DATE:${gEnd}`;
+  }else{
+    const [sh,sm]=CONFIG.debut.split(':').map(Number);
+    const [eh,em]=(CONFIG.fin||`${(sh+4)%24}:${sm}`).split(':').map(Number);
+    const s=new Date(Y,M-1,D,sh,sm), e=new Date(Y,M-1,D,eh,em); if(e<=s)e.setDate(e.getDate()+1);
+    const f=x=>`${x.getFullYear()}${p(x.getMonth()+1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`;
+    const iso=x=>`${x.getFullYear()}-${p(x.getMonth()+1)}-${p(x.getDate())}T${p(x.getHours())}:${p(x.getMinutes())}:00`;
+    gStart=f(s); gEnd=f(e); oStart=iso(s); oEnd=iso(e);
+    icsStart=`;TZID=Europe/Paris:${f(s)}`; icsEnd=`;TZID=Europe/Paris:${f(e)}`;
+  }
+  const q=o=>Object.entries(o).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+  $('#cal-google').href='https://calendar.google.com/calendar/render?'+q({action:'TEMPLATE',text:CONFIG.titre,dates:gStart+'/'+gEnd,details,location:CONFIG.lieu,ctz:'Europe/Paris'});
+  $('#cal-outlook').href='https://outlook.live.com/calendar/0/action/compose?'+q({rru:'addevent',subject:CONFIG.titre,startdt:oStart,enddt:oEnd,allday:String(allDay),body:details,location:CONFIG.lieu});
+  const esc=t=>t.replace(/([,;\\])/g,'\\$1');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//get-in-loser//FR','BEGIN:VEVENT',
+    'UID:anniv-'+CONFIG.date+'@get-in-loser','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',
+    'DTSTART'+icsStart,'DTEND'+icsEnd,'SUMMARY:'+esc(CONFIG.titre),'DESCRIPTION:'+esc(details),'LOCATION:'+esc(CONFIG.lieu),
+    'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Demain on porte du rose 💖','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  $('#cal-ics').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+})();
+
+
+
+/* Bisous qui tombent */
+function rain(n=26){
+  const e=['💋','💖','💅🏼','🎀','✨','💄','🩷','🎂','🥂','👑','💕','🌸','🍾','💗','🎉','👛'];
+  for(let i=0;i<n;i++){
+    const k=document.createElement('span'); k.className='kiss';
+    if(i%3){k.textContent=e[i%e.length];}else{const im=document.createElement('img');im.src='img/bisou.webp';im.alt='';im.style.width=(30+Math.random()*30)+'px';k.appendChild(im);}
+    k.style.cssText=`left:${Math.random()*100}vw;font-size:${18+Math.random()*24}px;animation-duration:${2.4+Math.random()*2.4}s;animation-delay:${Math.random()*2.5}s;--rot:${Math.random()*720-360}deg`;
+    document.body.appendChild(k); setTimeout(()=>k.remove(),8500);
+  }
+}
+
+/* Ouverture du livre + musique */
+const music=$('#music'), sound=$('#sound');
+music.src='audio/built-this-way.mp3';
+let opened=false, soundOn=true;
+const sc=$('#sound-cover');
+function setIcons(){ const i=soundOn?'🔊':'🔇'; sc.textContent=i; sound.textContent=i; sc.classList.toggle('off',!soundOn); sc.setAttribute('aria-pressed',soundOn); }
+sc.addEventListener('click',e=>{ e.stopPropagation(); soundOn=!soundOn; setIcons(); });
+function openBook(){
+  if(opened)return; opened=true;
+  if(soundOn) music.volume=0, music.play().then(()=>{
+    let v=0; const f=setInterval(()=>{v=Math.min(.8,v+.05); music.volume=v; if(v>=.8)clearInterval(f);},120);
+  }).catch(()=>{soundOn=false; setIcons();});
+  $('#cover').classList.add('open');
+  document.body.classList.remove('locked');
+  $('#diary').removeAttribute('aria-hidden');
+  sound.classList.add('on');
+  setTimeout(()=>rain(80),900);
+}
+$('#book').addEventListener('click',openBook);
+$('#cover').addEventListener('click',openBook);
+sound.addEventListener('click',()=>{
+  if(music.paused){music.volume=.8; music.play(); soundOn=true;}
+  else{music.pause(); soundOn=false;}
+  setIcons();
+});
+
+/* RSVP */
+const replies={
+  'oui':      n=>`yesss ${n} ! 💖 t'es officiellement dans la Plastics team. dress code : rose. pas négociable.`,
+  'peut-etre':n=>`ok ${n}, on note « peut-être »… mais stop trying to make « peut-être » happen. It's not going to happen. 😘`,
+  'non':      n=>`noooon ${n} 💔 on te garde une part de gâteau quand même (enfin… peut-être).`,
+};
+const labels={'oui':'OUI 💖','peut-etre':'PEUT-ÊTRE 📱','non':'NON 💅'};
+$('#name').addEventListener('input',e=>{
+  if(e.target.value.trim().toLowerCase()==='mean girls'){ sessionStorage.setItem('bo','mean girls'); location.href='admin.html'; }
+});
+document.querySelectorAll('.choice button').forEach(b=>b.addEventListener('click',()=>{
+  const input=$('#name'), n=input.value.trim();
+  if(!n){input.classList.remove('shake');void input.offsetWidth;input.classList.add('shake');input.focus();
+    $('#answer').textContent='ton prénom d\'abord, on n\'est pas des sauvages 💅';return;}
+  document.querySelectorAll('.choice button').forEach(x=>x.classList.toggle('sel',x===b));
+  const a=b.dataset.a, msg={
+    'oui':      `coco, c'est ${n} ✨ so fetch : je serai là le 20 février ! on wednesdays we wear pink ♥`,
+    'peut-etre':`coco, c'est ${n} ☎ je check mon social calendar et je te redis vite pour le 20 février ✨`,
+    'non':      `coco, c'est ${n} ☹ booked, busy & deeply disappointed : je ne pourrai pas venir le 20 février. joyeux anniversaire quand même ♥`,
+  }[a];
+  // enregistre la réponse dans le Google Sheet (backoffice)
+  if(window.SHEET_URL){
+    fetch(window.SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({prenom:n,reponse:a})}).catch(()=>{});
+  }
+  $('#answer').innerHTML='';
+  const p=document.createElement('p'); p.textContent=replies[a](n); $('#answer').appendChild(p);
+  const sh=document.createElement('button'); sh.type='button'; sh.className='btn pink'; sh.style.margin='14px auto 0'; sh.style.width='100%';
+  sh.textContent='📤 envoyer ma réponse à Coco';
+  sh.addEventListener('click',async()=>{
+    if(navigator.share){ try{ await navigator.share({text:msg}); }catch(e){} return; }
+    // ordinateur : pas de menu de partage → WhatsApp + copie du message
+    try{ await navigator.clipboard.writeText(msg); sh.textContent='✅ message copié !'; }catch(e){}
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+  });
+  $('#answer').appendChild(sh);
+  const pics={
+    'non':['img/karen.jpg','Karen choquée au téléphone','moi en lisant ta réponse.'],
+    'oui':['img/oui.gif','La mère de Regina qui filme en dansant','moi quand tu dis oui.'],
+    'peut-etre':['img/peut-etre.jpg','Cady qui dit « It\'s October 3rd »','psst… it\'s February 20th. 😉'],
+  };
+  if(pics[a]){
+    const [src,alt,cap]=pics[a], f=document.createElement('figure'); f.className='polaroid karen';
+    f.innerHTML=`<img src="${src}" alt="${alt}"><figcaption>${cap}</figcaption>`;
+    $('#answer').insertBefore(f,$('#answer').firstChild);
+  }
+  if(a==='oui') rain(30);
+}));
+</script>
+</body>
+</html>
