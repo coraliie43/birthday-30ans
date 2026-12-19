@@ -283,7 +283,7 @@ h2{font-weight:normal; text-transform:uppercase; letter-spacing:.08em; font-size
     <img class="bk" src="img/bisou.webp" alt="" style="bottom:-22px;right:-10px;--w:56px;--r:20deg">
     <label for="name">ton prénom :</label>
     <input id="name" autocomplete="given-name" placeholder="ex : Cady Heron" maxlength="40">
-    <label for="burn">écris une ligne dans mon Burn Book :</label>
+    <label for="burn">écris une ligne dans le Burn Book :</label>
     <textarea id="burn" rows="2" maxlength="140"></textarea>
     <p class="count" id="burn-count">0 / 140</p>
     <div class="choice" role="group" aria-label="Ta réponse">
@@ -354,7 +354,7 @@ function tick(){
   if(dayDiff===1){$('#countdown').innerHTML='<b>c\'est demain !!!</b> 💅 sors la tenue rose';return;}
   const d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60;
   const pl=(n,w)=>`<b>${n}</b> ${w}${n>1?'s':''}`;
-  $('#countdown').innerHTML=`plus que ${pl(d,'jour')}, <b>${h}</b> h et <b>${m}</b> min pour choisir ta tenue rose`;
+  $('#countdown').innerHTML=`plus que ${pl(d,'jour')}, <b>${h}</b> h et <b>${m}</b> min pour choisir ta tenue rose (nan je rigole)`;
 }
 tick(); setInterval(tick,30000);
 
