@@ -431,7 +431,7 @@ sound.addEventListener('click',()=>{
 /* RSVP */
 $('#burn').addEventListener('input',e=>{$('#burn-count').textContent=e.target.value.length+' / 140';});
 const replies={
-  'oui':      n=>`yesss ${n} ! 💖 t'es officiellement dans la Plastics team.`,
+  'oui':      n=>`yesss ${n} ! 💖`,
   'peut-etre':n=>`ok ${n}, on note « peut-être »… mais stop trying to make « peut-être » happen. It's not going to happen. 😘`,
   'non':      n=>`noooon ${n} 💔 on te garde une part de gâteau quand même (enfin… peut-être).`,
 };
@@ -441,28 +441,23 @@ document.querySelectorAll('.choice button').forEach(b=>b.addEventListener('click
     $('#hint').textContent='ton prénom d\'abord, on n\'est pas des sauvages 💅';return;}
   $('#hint').textContent='';
   document.querySelectorAll('.choice button').forEach(x=>x.classList.toggle('sel',x===b));
-  const a=b.dataset.a, msg={
-    'oui':      `coco, c'est ${n} ✨ so fetch : je serai là le 20 février ! on wednesdays we wear pink ♥`,
-    'peut-etre':`coco, c'est ${n} ☎ je check mon social calendar et je te redis vite pour le 20 février ✨`,
-    'non':      `coco, c'est ${n} ☹ booked, busy & deeply disappointed : je ne pourrai pas venir le 20 février. joyeux anniversaire quand même ♥`,
-  }[a];
+  const a=b.dataset.a;
   const calKeep=$('#calbox'); calKeep.hidden=true; document.querySelector('main').appendChild(calKeep);
   $('#answer').innerHTML='';
   const p=document.createElement('p'); p.textContent=replies[a](n); $('#answer').appendChild(p);
   const sh=document.createElement('button'); sh.type='button'; sh.className='btn pink'; sh.style.margin='14px auto 0'; sh.style.width='100%';
-  sh.textContent='📤 envoyer ma réponse à Coco';
-  let lastSent='';
+  sh.textContent='💌 envoyer ma réponse';
   sh.addEventListener('click',async()=>{
-    // enregistre la réponse dans le Google Sheet (une seule fois par réponse)
-    const burnbook=$('#burn').value.trim().slice(0,140), payload=JSON.stringify({prenom:n,reponse:a,burnbook});
-    if(window.SHEET_URL && payload!==lastSent){
-      lastSent=payload;
-      fetch(window.SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload}).catch(()=>{lastSent='';});
+    if(sh.disabled) return;
+    const burnbook=$('#burn').value.trim().slice(0,140);
+    sh.disabled=true; sh.textContent='💌 envoi en cours…';
+    try{
+      if(!window.SHEET_URL) throw new Error('pas de Sheet');
+      await fetch(window.SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({prenom:n,reponse:a,burnbook})});
+      sh.textContent='✅ réponse envoyée !';
+    }catch(e){
+      sh.disabled=false; sh.textContent='😬 oups, réessaie';
     }
-    if(navigator.share){ try{ await navigator.share({text:msg}); }catch(e){} return; }
-    // ordinateur : pas de menu de partage → WhatsApp + copie du message
-    try{ await navigator.clipboard.writeText(msg); sh.textContent='✅ message copié !'; }catch(e){}
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`,'_blank','noopener');
   });
   $('#answer').appendChild(sh);
   const cal=$('#calbox'), titles={'oui':'📅 ajoute-le à ton agenda','peut-etre':'📅 bloque la date, au cas où 😉'};
