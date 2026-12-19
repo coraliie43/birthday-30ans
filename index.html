@@ -7,7 +7,15 @@
 <meta name="description" content="On Wednesdays we wear pink, but on February 20th, we celebrate 30 years and 2 months of pure fabulousness.">
 <meta property="og:title" content="Get in loser, we're celebrating! 💖">
 <meta property="og:description" content="20 février · Paris · 30 ans et 2 mois de pure fabulousness 💋">
-<meta property="og:image" content="img/burnbook.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://coraliie43.github.io/birthday-30ans/">
+<meta property="og:image" content="https://coraliie43.github.io/birthday-30ans/img/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Get in loser, we're celebrating! 💖">
+<meta name="twitter:description" content="20 février · Paris · 30 ans et 2 mois de pure fabulousness 💋">
+<meta name="twitter:image" content="https://coraliie43.github.io/birthday-30ans/img/apercu.jpg">
 <meta name="theme-color" content="#f4a6c8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,6 +140,11 @@ mark{background:none; color:#d12f86}
 h2{font-weight:normal; text-transform:uppercase; letter-spacing:.08em; font-size:clamp(22px,6.4vw,28px); color:var(--deep); text-align:center; margin:38px 0 4px; transform:rotate(-1.5deg)}
 .sub{text-align:center; font-size:14px; margin-bottom:14px; opacity:.8}
 .btns{display:grid; gap:10px; margin-top:16px}
+.calbox{margin-top:26px; padding-top:18px; border-top:1px dashed var(--pink)}
+.caltitle{font-size:15px; color:var(--deep)}
+.calbox .btns{gap:8px; margin-top:10px}
+.calbox .btn{min-height:44px; font-size:14px; border-width:1.5px; border-radius:16px; padding:6px 14px; background:#fff}
+.calbox .btn svg{width:22px; height:22px}
 .btn{
   display:flex; align-items:center; justify-content:center; gap:12px; min-height:56px; padding:10px 18px;
   font-weight:normal; font-size:17px; text-decoration:none; cursor:pointer;
@@ -150,7 +163,9 @@ h2{font-weight:normal; text-transform:uppercase; letter-spacing:.08em; font-size
   width:100%; font-size:19px; padding:8px 4px; border:none; border-bottom:2px dashed var(--hot);
   background:transparent; outline:none; margin-bottom:16px;
 }
-.rsvp input::placeholder{color:#c9a3b5}
+.rsvp input::placeholder,.rsvp textarea::placeholder{color:#c9a3b5}
+.rsvp textarea{width:100%; font:inherit; font-size:16px; line-height:1.5; padding:8px 4px; border:none; border-bottom:2px dashed var(--hot); background:transparent; outline:none; resize:vertical}
+.rsvp .count{text-align:right; font-size:11px; opacity:.55; margin:2px 0 14px}
 .choice{display:grid; gap:10px}
 .choice button{
   text-align:left; padding:12px 14px; border-radius:14px; border:2px solid var(--ink); background:#fff; cursor:pointer;
@@ -166,6 +181,21 @@ h2{font-weight:normal; text-transform:uppercase; letter-spacing:.08em; font-size
 
 #answer .karen{width:min(80%,300px); margin:30px auto 26px; --r:-3deg; opacity:1; animation:drop .5s cubic-bezier(.3,1.5,.6,1)}
 #answer .karen img{aspect-ratio:auto}
+/* pop-up réponse */
+.hint{margin-top:14px; text-align:center; font-size:15px; color:var(--deep); min-height:1em}
+.pop{position:fixed; inset:0; z-index:55; display:flex; align-items:center; justify-content:center; padding:16px;
+  background:rgba(29,26,28,.55); animation:popfade .25s ease}
+.pop[hidden]{display:none}
+.pop-box{position:relative; width:min(100%,420px); max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); overflow-y:auto;
+  background:#fff; border:2px solid var(--ink); border-radius:18px; box-shadow:6px 6px 0 var(--hot); padding:24px 16px 18px;
+  animation:popin .4s cubic-bezier(.3,1.4,.6,1)}
+.pop-x{position:absolute; top:10px; right:10px; z-index:3; width:38px; height:38px; border-radius:50%; border:2px solid var(--ink);
+  background:var(--pink); font-size:16px; cursor:pointer; box-shadow:2px 2px 0 var(--ink)}
+.pop-box #answer{margin-top:0}
+.pop-box #answer .karen{width:min(72%,260px); margin:8px auto 22px}
+@keyframes popfade{from{opacity:0}}
+@keyframes popin{from{opacity:0; transform:translateY(30px) scale(.9) rotate(-2deg)}}
+
 /* footer */
 .property{position:relative; margin:46px auto 0; width:min(100%,360px)}
 .property svg{width:100%; display:block}
@@ -227,7 +257,7 @@ h2{font-weight:normal; text-transform:uppercase; letter-spacing:.08em; font-size
 
   <div class="note">
     <img class="bk" src="img/bisou.webp" alt="" style="top:-22px;right:-8px;--w:58px;--r:18deg">
-    <p>on wednesdays we wear <mark>pink</mark>, but on <mark>february 20th</mark>, we celebrate <mark>30 years and 2 months</mark> of pure fabulousness.</p>
+    <p>on wednesdays we wear <mark>pink</mark>, but on <mark>february 20th</mark>, we celebrate <mark>30 years and 2 months</mark> of pure fabulousness</p>
   </div>
 
   <div class="facts">
@@ -237,33 +267,47 @@ h2{font-weight:normal; text-transform:uppercase; letter-spacing:.08em; font-size
   </div>
   <p class="countdown" id="countdown"></p>
 
-  <h2 style="position:relative">Save the date 📅</h2>
+
+  <div class="calbox" id="calbox" hidden>
+  <p class="caltitle" id="caltitle"></p>
   <div class="btns">
     <a class="btn" id="cal-google" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="5" fill="#4285F4"/><path d="M4 34h40v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="#34A853"/><path d="M34 4h5a5 5 0 0 1 5 5v25H34z" fill="#FBBC04"/><path d="M34 44V34h10z" fill="#EA4335"/><path d="M4 34h10v10H9a5 5 0 0 1-5-5z" fill="#188038"/><rect x="10" y="10" width="24" height="24" fill="#fff"/><text x="22" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="14" fill="#4285F4">31</text></svg>Google Agenda</a>
     <a class="btn" id="cal-outlook" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="6" width="26" height="22" rx="2" fill="#1A73C9"/><path d="M18 6h26v6H18z" fill="#28A8EA"/><path d="M26 12h8v8h-8zM36 12h8v8h-8zM26 20h8v8h-8z" fill="#0F5CA8" opacity=".55"/><path d="M18 24l13 9 13-9v16a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2z" fill="#1490DF"/><path d="M18 40l13-9 13 9" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/><rect x="4" y="13" width="22" height="22" rx="3" fill="#0A64B8"/><ellipse cx="15" cy="24" rx="5.5" ry="6.5" fill="none" stroke="#fff" stroke-width="3"/></svg>Outlook</a>
     <a class="btn" id="cal-ics" download="anniversaire.ics"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M33.6 25.5c0-4.6 3.8-6.8 4-6.9-2.2-3.2-5.6-3.6-6.8-3.7-2.9-.3-5.6 1.7-7.1 1.7s-3.7-1.6-6.1-1.6c-3.1 0-6 1.8-7.6 4.7-3.3 5.7-.8 14 2.3 18.6 1.6 2.3 3.4 4.8 5.8 4.7 2.3-.1 3.2-1.5 6-1.5s3.6 1.5 6.1 1.4c2.5 0 4.1-2.3 5.6-4.6 1.8-2.6 2.5-5.1 2.5-5.3-.1 0-4.7-1.8-4.7-7.5zM29 11.9c1.3-1.6 2.1-3.7 1.9-5.9-1.8.1-4.1 1.2-5.4 2.8-1.2 1.4-2.3 3.6-2 5.7 2.1.2 4.2-1 5.5-2.6z"/></svg>Apple / autre</a>
   </div>
+  </div>
 
   <h2>Tu viens ? 💌</h2>
   <p class="sub">réponds avant que ça finisse dans le Burn Book.</p>
   <div class="rsvp" style="position:relative">
-    <img class="bk" src="img/bisou.webp" alt="" style="top:-24px;left:-10px;--w:56px;--r:-20deg">
+    <img class="bk" src="img/bisou.webp" alt="" style="bottom:-22px;right:-10px;--w:56px;--r:20deg">
     <label for="name">ton prénom :</label>
     <input id="name" autocomplete="given-name" placeholder="ex : Cady Heron" maxlength="40">
+    <label for="burn">écris une ligne dans mon Burn Book :</label>
+    <textarea id="burn" rows="2" maxlength="140"></textarea>
+    <p class="count" id="burn-count">0 / 140</p>
     <div class="choice" role="group" aria-label="Ta réponse">
-      <button data-a="oui">💖 so fetch, je viens !<small>je mets du rose, promis.</small></button>
-      <button data-a="peut-etre">📱 peut-être, let me check my social calendar<small>être aussi populaire, c'est épuisant.</small></button>
-      <button data-a="non">💅 booked, busy &amp; deeply disappointed<small>je pleure dans mon coin, sans maquillage.</small></button>
+      <button data-a="oui">💖 so fetch, je viens !</button>
+      <button data-a="peut-etre">📱 peut-être, let me check my social calendar</button>
+      <button data-a="non">💅 booked, busy &amp; deeply disappointed</button>
     </div>
-    <div id="answer" aria-live="polite"></div>
+    <p id="hint" class="hint" aria-live="polite"></p>
   </div>
 
   <div class="ransom small" data-ransom="PROPERTY OF GLEN COCO" style="margin-top:48px" aria-label="property of Glen Coco"></div>
   <p style="text-align:center;margin-top:6px"><img class="kiss-inline" src="img/bisou.webp" alt="" style="height:44px"></p>
 </main>
 
+<!-- ========== POP-UP RÉPONSE ========== -->
+<div id="pop" class="pop" hidden>
+  <div class="pop-box" role="dialog" aria-modal="true" aria-label="Ta réponse">
+    <button type="button" class="pop-x" id="pop-x" aria-label="Fermer">✕</button>
+    <div id="answer" aria-live="polite"></div>
+  </div>
+</div>
+
 <button id="sound" aria-label="Couper ou remettre la musique">🔊</button>
-<audio id="music" loop preload="auto"></audio>
+<audio id="music" loop preload="none"></audio>
 <script src="config.js"></script>
 
 <script>
@@ -274,6 +318,7 @@ const CONFIG = {
   debut:   "20:00",             // ex "20:00" (vide = journée entière)
   fin:     "",             // ex "02:00" (le lendemain si plus tôt que le début)
   lieu:    "Paris",        // ex "Le Bar Rose, 12 rue X, 75011 Paris"
+  adresseInfo: "adresse exacte envoyée par message la semaine d'avant 💌",
 };
 /* ===================================================== */
 
@@ -303,16 +348,20 @@ $('#f-time').textContent=CONFIG.lieu==='Paris'?'adresse bientôt':'détails ↓'
 function tick(){
   const start=new Date(Y,M-1,D,...(CONFIG.debut||'00:00').split(':').map(Number));
   const ms=start-new Date();
-  if(ms<=0){$('#countdown').innerHTML='<b>c\'est aujourd\'hui !!!</b> 🎉';return;}
+  const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const dayDiff=Math.round((new Date(Y,M-1,D)-today)/864e5);
+  if(ms<=0 || dayDiff===0){$('#countdown').innerHTML='<b>c\'est aujourd\'hui !!!</b> 🎉';return;}
+  if(dayDiff===1){$('#countdown').innerHTML='<b>c\'est demain !!!</b> 💅 sors la tenue rose';return;}
   const d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60;
-  $('#countdown').innerHTML=`plus que <b>${d}</b> jours, <b>${h}</b> h et <b>${m}</b> min pour choisir ta tenue rose.`;
+  const pl=(n,w)=>`<b>${n}</b> ${w}${n>1?'s':''}`;
+  $('#countdown').innerHTML=`plus que ${pl(d,'jour')}, <b>${h}</b> h et <b>${m}</b> min pour choisir ta tenue rose`;
 }
 tick(); setInterval(tick,30000);
 
 /* Liens calendrier */
 (function(){
   const p=n=>String(n).padStart(2,'0');
-  const details="On Wednesdays we wear pink, but on February 20th, we celebrate 30 years and 2 months of pure fabulousness. 💋💅🏼 Get in loser! Dress code : du rose 💖 "+location.href.split('#')[0];
+  const details="On Wednesdays we wear pink, but on February 20th, we celebrate 30 years and 2 months of pure fabulousness. 💋💅🏼 Get in loser! Dress code : du rose 💖\n"+CONFIG.adresseInfo+"\n"+location.href.split('#')[0].split('?')[0];
   let gStart,gEnd,oStart,oEnd,icsStart,icsEnd,allDay=!CONFIG.debut;
   if(allDay){
     const n=new Date(Y,M-1,D+1);
@@ -331,7 +380,7 @@ tick(); setInterval(tick,30000);
   const q=o=>Object.entries(o).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
   $('#cal-google').href='https://calendar.google.com/calendar/render?'+q({action:'TEMPLATE',text:CONFIG.titre,dates:gStart+'/'+gEnd,details,location:CONFIG.lieu,ctz:'Europe/Paris'});
   $('#cal-outlook').href='https://outlook.live.com/calendar/0/action/compose?'+q({rru:'addevent',subject:CONFIG.titre,startdt:oStart,enddt:oEnd,allday:String(allDay),body:details,location:CONFIG.lieu});
-  const esc=t=>t.replace(/([,;\\])/g,'\\$1');
+  const esc=t=>t.replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//get-in-loser//FR','BEGIN:VEVENT',
     'UID:anniv-'+CONFIG.date+'@get-in-loser','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',
     'DTSTART'+icsStart,'DTEND'+icsEnd,'SUMMARY:'+esc(CONFIG.titre),'DESCRIPTION:'+esc(details),'LOCATION:'+esc(CONFIG.lieu),
@@ -380,41 +429,45 @@ sound.addEventListener('click',()=>{
 });
 
 /* RSVP */
+$('#burn').addEventListener('input',e=>{$('#burn-count').textContent=e.target.value.length+' / 140';});
 const replies={
   'oui':      n=>`yesss ${n} ! 💖 t'es officiellement dans la Plastics team. dress code : rose. pas négociable.`,
   'peut-etre':n=>`ok ${n}, on note « peut-être »… mais stop trying to make « peut-être » happen. It's not going to happen. 😘`,
   'non':      n=>`noooon ${n} 💔 on te garde une part de gâteau quand même (enfin… peut-être).`,
 };
-const labels={'oui':'OUI 💖','peut-etre':'PEUT-ÊTRE 📱','non':'NON 💅'};
-$('#name').addEventListener('input',e=>{
-  if(e.target.value.trim().toLowerCase()==='mean girls'){ sessionStorage.setItem('bo','mean girls'); location.href='admin.html'; }
-});
 document.querySelectorAll('.choice button').forEach(b=>b.addEventListener('click',()=>{
   const input=$('#name'), n=input.value.trim();
   if(!n){input.classList.remove('shake');void input.offsetWidth;input.classList.add('shake');input.focus();
-    $('#answer').textContent='ton prénom d\'abord, on n\'est pas des sauvages 💅';return;}
+    $('#hint').textContent='ton prénom d\'abord, on n\'est pas des sauvages 💅';return;}
+  $('#hint').textContent='';
   document.querySelectorAll('.choice button').forEach(x=>x.classList.toggle('sel',x===b));
   const a=b.dataset.a, msg={
     'oui':      `coco, c'est ${n} ✨ so fetch : je serai là le 20 février ! on wednesdays we wear pink ♥`,
     'peut-etre':`coco, c'est ${n} ☎ je check mon social calendar et je te redis vite pour le 20 février ✨`,
     'non':      `coco, c'est ${n} ☹ booked, busy & deeply disappointed : je ne pourrai pas venir le 20 février. joyeux anniversaire quand même ♥`,
   }[a];
-  // enregistre la réponse dans le Google Sheet (backoffice)
-  if(window.SHEET_URL){
-    fetch(window.SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({prenom:n,reponse:a})}).catch(()=>{});
-  }
+  const calKeep=$('#calbox'); calKeep.hidden=true; document.querySelector('main').appendChild(calKeep);
   $('#answer').innerHTML='';
   const p=document.createElement('p'); p.textContent=replies[a](n); $('#answer').appendChild(p);
   const sh=document.createElement('button'); sh.type='button'; sh.className='btn pink'; sh.style.margin='14px auto 0'; sh.style.width='100%';
   sh.textContent='📤 envoyer ma réponse à Coco';
+  let lastSent='';
   sh.addEventListener('click',async()=>{
+    // enregistre la réponse dans le Google Sheet (une seule fois par réponse)
+    const burnbook=$('#burn').value.trim().slice(0,140), payload=JSON.stringify({prenom:n,reponse:a,burnbook});
+    if(window.SHEET_URL && payload!==lastSent){
+      lastSent=payload;
+      fetch(window.SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload}).catch(()=>{lastSent='';});
+    }
     if(navigator.share){ try{ await navigator.share({text:msg}); }catch(e){} return; }
     // ordinateur : pas de menu de partage → WhatsApp + copie du message
     try{ await navigator.clipboard.writeText(msg); sh.textContent='✅ message copié !'; }catch(e){}
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`,'_blank','noopener');
   });
   $('#answer').appendChild(sh);
+  const cal=$('#calbox'), titles={'oui':'📅 ajoute-le à ton agenda','peut-etre':'📅 bloque la date, au cas où 😉'};
+  if(titles[a]){ $('#caltitle').textContent=titles[a]; cal.hidden=false; $('#answer').appendChild(cal); }
+  else { cal.hidden=true; document.querySelector('main').appendChild(cal); }
   const pics={
     'non':['img/karen.jpg','Karen choquée au téléphone','moi en lisant ta réponse.'],
     'oui':['img/oui.gif','La mère de Regina qui filme en dansant','moi quand tu dis oui.'],
@@ -422,11 +475,20 @@ document.querySelectorAll('.choice button').forEach(b=>b.addEventListener('click
   };
   if(pics[a]){
     const [src,alt,cap]=pics[a], f=document.createElement('figure'); f.className='polaroid karen';
-    f.innerHTML=`<img src="${src}" alt="${alt}"><figcaption>${cap}</figcaption>`;
+    f.innerHTML=`<img src="${src}" alt="${alt}">`;
     $('#answer').insertBefore(f,$('#answer').firstChild);
   }
+  openPop();
   if(a==='oui') rain(30);
 }));
+
+/* Pop-up : ouvrir / fermer */
+const pop=$('#pop');
+function openPop(){ pop.hidden=false; document.body.classList.add('locked'); $('.pop-box').scrollTop=0; $('#pop-x').focus({preventScroll:true}); }
+function closePop(){ pop.hidden=true; document.body.classList.remove('locked'); }
+$('#pop-x').addEventListener('click',closePop);
+pop.addEventListener('click',e=>{ if(e.target===pop) closePop(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !pop.hidden) closePop(); });
 </script>
 </body>
 </html>

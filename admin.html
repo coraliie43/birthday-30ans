@@ -34,7 +34,12 @@ ul{list-style:none}
 li{display:flex; justify-content:space-between; gap:10px; padding:9px 2px; border-bottom:1px dashed var(--grid); font-size:15px}
 li small{opacity:.55; font-size:12px; white-space:nowrap}
 .empty{opacity:.6; font-size:14px; padding:8px 2px}
-#hist{display:none}
+.page{position:relative; margin:18px 4px; padding:22px 18px 18px; background:#fff;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:18px 18px;
+  border-left:6px solid var(--hot); box-shadow:0 8px 20px rgba(120,0,50,.18); transform:rotate(var(--r,0deg))}
+.page::before{content:""; position:absolute; top:-10px; left:50%; width:64px; height:20px; translate:-50% 0; background:rgba(250,225,180,.8); transform:rotate(-3deg)}
+.page p{font-size:18px; line-height:1.5; color:#5a4aa0}
+.page .who{display:block; margin-top:10px; text-align:right; font-size:13px; color:var(--hot); text-transform:uppercase; letter-spacing:.05em}
 .hidden{display:none}
 </style>
 </head>
@@ -46,7 +51,7 @@ li small{opacity:.55; font-size:12px; white-space:nowrap}
   <section id="login" class="card">
     <form id="f">
       <label for="pw">le mot magique :</label>
-      <input id="pw" type="password" autocomplete="current-password" placeholder="••••• •••••">
+      <input id="pw" type="password" autocomplete="current-password" placeholder="mot de passe">
       <button type="submit">ouvrir le Burn Book</button>
     </form>
     <p class="err" id="err"></p>
@@ -63,9 +68,11 @@ li small{opacity:.55; font-size:12px; white-space:nowrap}
       <h2>📱 peut-être</h2><ul id="l-pe"></ul>
       <h2>💅 booked, busy &amp; disappointed</h2><ul id="l-non"></ul>
     </div>
+
+    <h2 style="margin-top:28px">✍ le Burn Book</h2>
+    <div id="burnbook"></div>
+
     <button class="ghost" id="refresh">↻ actualiser</button>
-    <button class="ghost" id="toggle">voir tout l'historique des clics</button>
-    <div id="hist" class="card" style="margin-top:14px"><ul id="l-hist"></ul></div>
   </section>
 </main>
 
@@ -83,7 +90,7 @@ async function load(key){
   try{
     const r=await fetch(window.SHEET_URL+'?key='+encodeURIComponent(key));
     const d=await r.json();
-    if(!d.ok){ $('#err').textContent='she doesn\'t even go here. 🙅‍♀️'; return false; }
+    if(!d.ok){ $('#err').textContent='she doesn\'t even go here. 🙅‍♀️'; sessionStorage.removeItem('bo'); return false; }
     // dernière réponse par prénom
     const last=new Map();
     d.rows.forEach(r=>last.set(String(r.prenom).trim().toLowerCase(),r));
@@ -91,17 +98,20 @@ async function load(key){
     const by=k=>people.filter(p=>p.reponse===k);
     fill('#l-oui',by('oui')); fill('#l-pe',by('peut-etre')); fill('#l-non',by('non'));
     $('#n-oui').textContent=by('oui').length; $('#n-pe').textContent=by('peut-etre').length; $('#n-non').textContent=by('non').length;
-    const lab={'oui':'💖 oui','peut-etre':'📱 peut-être','non':'💅 non'};
-    $('#l-hist').innerHTML='';
-    d.rows.slice().reverse().forEach(r=>$('#l-hist').appendChild(li(r.prenom+' → '+(lab[r.reponse]||r.reponse),r.date)));
+    // burn book
+    const bb=$('#burnbook'); bb.innerHTML='';
+    const lines=people.filter(p=>String(p.burnbook||'').trim());
+    if(!lines.length){const e=document.createElement('p'); e.className='empty'; e.textContent='le Burn Book est encore vide…'; bb.appendChild(e);}
+    lines.forEach((p,i)=>{const pg=document.createElement('div'); pg.className='page'; pg.style.setProperty('--r',(i%2?1.2:-1.4)+'deg');
+      const t=document.createElement('p'); t.textContent='« '+p.burnbook+' »'; const w=document.createElement('span'); w.className='who'; w.textContent='— '+p.prenom;
+      pg.append(t,w); bb.appendChild(pg);});
     $('#login').classList.add('hidden'); $('#board').classList.remove('hidden'); $('#err').textContent='';
     KEY=key; sessionStorage.setItem('bo',key);
     return true;
   }catch(e){ $('#err').textContent='impossible de joindre le Google Sheet.'; return false; }
 }
-$('#f').addEventListener('submit',e=>{e.preventDefault(); load($('#pw').value.trim().toLowerCase());});
+$('#f').addEventListener('submit',e=>{e.preventDefault(); load($('#pw').value);});
 $('#refresh').addEventListener('click',()=>load(KEY));
-$('#toggle').addEventListener('click',()=>{const h=$('#hist'); const on=h.style.display==='block'; h.style.display=on?'none':'block'; $('#toggle').textContent=on?'voir tout l\'historique des clics':'cacher l\'historique';});
 const saved=sessionStorage.getItem('bo'); if(saved) load(saved);
 </script>
 </body>
