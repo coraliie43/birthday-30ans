@@ -351,7 +351,7 @@ function tick(){
   const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const dayDiff=Math.round((new Date(Y,M-1,D)-today)/864e5);
   if(ms<=0 || dayDiff===0){$('#countdown').innerHTML='<b>c\'est aujourd\'hui !!!</b> 🎉';return;}
-  if(dayDiff===1){$('#countdown').innerHTML='<b>c\'est demain !!!</b> 💅 sors la tenue rose';return;}
+  if(dayDiff===1){$('#countdown').innerHTML='<b>c\'est demain !!!</b> 💅 sors ta plus belle tenue';return;}
   const d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60;
   const pl=(n,w)=>`<b>${n}</b> ${w}${n>1?'s':''}`;
   $('#countdown').innerHTML=`plus que ${pl(d,'jour')}, <b>${h}</b> h et <b>${m}</b> min pour choisir ta tenue rose (nan je rigole)`;
@@ -361,7 +361,7 @@ tick(); setInterval(tick,30000);
 /* Liens calendrier */
 (function(){
   const p=n=>String(n).padStart(2,'0');
-  const details="On Wednesdays we wear pink, but on February 20th, we celebrate 30 years and 2 months of pure fabulousness. 💋💅🏼 Get in loser! Dress code : du rose 💖\n"+CONFIG.adresseInfo+"\n"+location.href.split('#')[0].split('?')[0];
+  const details="On Wednesdays we wear pink, but on February 20th, we celebrate 30 years and 2 months of pure fabulousness. 💋💅🏼 Get in loser! 💖\n"+CONFIG.adresseInfo+"\n"+location.href.split('#')[0].split('?')[0];
   let gStart,gEnd,oStart,oEnd,icsStart,icsEnd,allDay=!CONFIG.debut;
   if(allDay){
     const n=new Date(Y,M-1,D+1);
@@ -384,7 +384,7 @@ tick(); setInterval(tick,30000);
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//get-in-loser//FR','BEGIN:VEVENT',
     'UID:anniv-'+CONFIG.date+'@get-in-loser','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',
     'DTSTART'+icsStart,'DTEND'+icsEnd,'SUMMARY:'+esc(CONFIG.titre),'DESCRIPTION:'+esc(details),'LOCATION:'+esc(CONFIG.lieu),
-    'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Demain on porte du rose 💖','END:VALARM',
+    'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Demain c\'est l\'anniversaire de Coco 💖','END:VALARM',
     'END:VEVENT','END:VCALENDAR'].join('\r\n');
   $('#cal-ics').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
 })();
@@ -431,7 +431,7 @@ sound.addEventListener('click',()=>{
 /* RSVP */
 $('#burn').addEventListener('input',e=>{$('#burn-count').textContent=e.target.value.length+' / 140';});
 const replies={
-  'oui':      n=>`yesss ${n} ! 💖 t'es officiellement dans la Plastics team. dress code : rose. pas négociable.`,
+  'oui':      n=>`yesss ${n} ! 💖 t'es officiellement dans la Plastics team.`,
   'peut-etre':n=>`ok ${n}, on note « peut-être »… mais stop trying to make « peut-être » happen. It's not going to happen. 😘`,
   'non':      n=>`noooon ${n} 💔 on te garde une part de gâteau quand même (enfin… peut-être).`,
 };
